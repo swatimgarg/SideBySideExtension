@@ -1,0 +1,68 @@
+{
+  "name": "SideBySideExtension",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "[production]": {
+        "db": "hana",
+        "auth": "xsuaa"
+      },
+      "auth": {
+        "[development]": {
+          "kind": "dummy"
+        },
+        "[production]": {
+          "kind": "xsuaa"
+        }
+      },
+      "SalesOrderA2X": {
+        "kind": "odata-v2",
+        "model": "srv/external/SalesOrderA2X",
+        "[development]": {
+          "credentials": {
+            "url": "https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV"
+          }
+        },
+        "[production]": {
+          "credentials": {
+            "destination": "apihub_sandbox",
+            "path": "s4hanacloud/sap/opu/odata/sap/API_SALES_ORDER_SRV"
+          }
+        }
+      },
+      "northwind": {
+        "kind": "odata",
+        "model": "srv/external/northwind",
+        "[development]": {
+          "credentials": {
+            "url": "https://services.odata.org/V4/Northwind/Northwind.svc"
+          }
+        },
+        "[production]": {
+          "credentials": {
+            "destination": "northwind",
+            "url": "V4/Northwind/Northwind.svc"
+          }
+        }
+      }
+    },
+    "features": {
+      "fetch_csrf": true
+    }
+  }
+}
